@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Présentation: Eco-Pantry Tracker (Finale)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            overflow: hidden; /* Empêche le défilement du corps */
+            margin: 0;
+        }
+        
+        /* Conteneur principal qui tient toutes les slides côte à côte */
+        #presentation-wrapper {
+            display: flex;
+            width: fit-content; 
+            height: 100vh;
+            transition: transform 0.5s ease-in-out; /* Transition pour le glissement */
+        }
+
+        .slide {
+            flex: 0 0 100vw; /* Chaque slide prend exactement 100% de la largeur visible */
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+            background: white;
+            position: relative; 
+            border-right: 2px solid #e5e7eb; /* Séparateur */
+        }
+        
+        /* Navigation (Boutons et Indicateurs) */
+        .nav-button {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 20;
+            background-color: rgba(0,0,0,0.3);
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border: none;
+        }
+        .nav-button:hover {
+            background-color: rgba(0,0,0,0.6);
+        }
+        #prev { left: 1rem; }
+        #next { right: 1rem; }
+
+        /* Pied de page et numéro de slide */
+        .slide-footer {
+            position: absolute;
+            bottom: 2rem;
+            left: 4rem;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+        .slide-number {
+            position: absolute;
+            bottom: 2rem;
+            right: 4rem;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+        
+        /* Styles de texte */
+        h1 {
+            font-weight: 900;
+            font-size: 3rem; /* 48px */
+            line-height: 1.1;
+            color: #115e59; /* emerald-900 */
+        }
+        h2 {
+            font-weight: 700;
+            font-size: 1.875rem; /* 30px */
+            color: #0f766e; /* emerald-700 */
+            margin-bottom: 1rem;
+        }
+        h3 {
+            font-weight: 700;
+            font-size: 1.25rem; /* 20px */
+            color: #0d9488; /* emerald-600 */
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        p, li {
+            font-size: 1.125rem; /* 18px */
+            color: #374151; /* gray-700 */
+            line-height: 1.6;
+        }
+        ul {
+            list-style-type: disc;
+            padding-left: 2rem;
+            margin-top: 1rem;
+        }
+        li { margin-bottom: 0.5rem; }
+        table {
+            width: 100%;
+            margin-top: 1.5rem;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db; /* gray-300 */
+        }
+        th {
+            background-color: #f3f4f6; /* gray-100 */
+            color: #1f2937; /* gray-800 */
+            font-weight: 700;
+        }
+        .highlight {
+            color: #059669; /* emerald-600 */
+            font-weight: 700;
+        }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: flex-start; }
+        .tile { padding: 1.5rem; background-color: #f8fafc; border-radius: 0.5rem; }
+    </style>
+</head>
+<body>
+
+    <div id="presentation-wrapper">
+
+        <!-- SLIDE 1: TITRE -->
+        <div id="slide1" class="slide">
+            <div class="w-full max-w-5xl text-center">
+                <h1 class="text-6xl">Eco-Pantry Tracker</h1>
+                <p class="mt-4 text-2xl text-gray-600">Un projet informatique pour l'Objectif de Développement Durable 12</p>
+                <p class="mt-8 text-xl text-gray-500">YASSINE LASRI <BR> YASSMINE SEDIK</p>
+            </div>
+            <div class="slide-footer">Projet ODD</div>
+            <div class="slide-number">1 / 13</div>
+        </div>
+
+        <!-- SLIDE 2: PROBLÉMATIQUE -->
+        <div id="slide2" class="slide">
+            <div class="w-full max-w-5xl">
+                <h2>La Problématique : Le Gaspillage Alimentaire</h2>
+                <div class="mt-8">
+                    <ul>
+                        <li>Le gaspillage alimentaire est un problème mondial majeur (impacts environnementaux, sociaux, économiques).</li>
+                        <li>Dans les pays développés, <span class="highlight">plus de 50% du gaspillage</span> provient des ménages.</li>
+                        <li>La cause principale ? Une mauvaise gestion des stocks et l'oubli des <span class="highlight">dates d'expiration</span>.</li>
+                        <li>Chaque foyer jette des centaines d'euros de nourriture chaque année.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-footer">Projet ODD</div>
+            <div class="slide-number">2 / 13</div>
+        </div>
+
+        <!-- SLIDE 3: NOTRE ODD -->
+        <div id="slide3" class="slide">
+            <div class="w-full max-w-5xl">
+                <h2>Notre Objectif : ODD 12</h2>
+                <p>Notre projet cible l'<span class="highlight">ODD 12 : Consommation et Production Responsables</span>.</p>
+                <h3 class="mt-8">Cible Spécifique (12.3)</h3>
+                <p class="p-4 bg-gray-100 rounded-lg text-xl italic text-gray-800">"D’ici à 2030, réduire de moitié à l’échelle mondiale le volume de déchets alimentaires par habitant..."</p>
+                <h3 class="mt-8">Notre Rôle</h3>
+                <p>Fournir aux consommateurs l'outil numérique pour agir concrètement contre le gaspillage.</p>
+            </div>
+            <div class="slide-footer">Projet ODD</div>
+            <div class="slide-number">3 / 13</div>
+        </div>
+
+        <!-- SLIDE 4: SOLUTION PROPOSÉE -->
+        <div id="slide4" class="slide">
+            <div class="w-full max-w-5xl">
+                <h2>Solution Technologique Proposée</h2>
+                <p>Une application web <span class="highlight">Eco-Pantry Tracker</span>, conçue comme un outil simple, rapide et intelligent.</p>
+                <h3 class="mt-8">Technologies Clés :</h3>
+                <ul>
+                    <li><span class="highlight">HTML/CSS/JavaScript (Single Page App)</span>: Accessibilité universelle.</li>
+                    <li><span class="highlight">Firebase (Backend-as-a-Service)</span>: Authentification anonyme et base de données (Firestore) en temps réel.</li>
+                    <li><span class="highlight">API Google Gemini (IA)</span>: Pour les fonctionnalités intelligentes.</li>
+                </ul>
+            </div>
+            <div class="slide-footer">Projet ODD</div>
+            <div class="slide-number">4 / 13</div>
+        </div>
+
+        <!-- SLIDE 5: FONCTIONNALITÉS IA -->
+        <div id="slide5" class="slide">
+            <div class="w-full max-w-5xl">
+                <h2>L'IA comme Assistant Actif</h2>
+                <p>Nous allons au-delà de l'inventaire passif pour proposer des solutions actives au gaspillage.</p>
+                <div class="two-col mt-6">
+                    <div class="tile">
+                        <h3 class="text-center">🧠 Autocomplétion Intelligente</h3>
+                        <p class="text-center text-4xl mt-3">Po... ➡️ Pomme, Poulet</p>
+                        <p class="mt-4 text-sm text-center">L'IA devine l'article en français, réduisant la friction de saisie de 80%.</p>
+                    </div>
+                    <div class="tile">
+                        <h3 class="text-center">🍲 Génération de Recettes</h3>
+                        <p class="text-center text-4xl mt-3">⚠️ Lait + Œufs ➡️ Quiche</p>
+                        <p class="mt-4 text-sm text-center">L'IA propose une recette quand l'article est "Urgent" (J-3), transformant l'alerte en action.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">Projet ODD</div>
+            <div class="slide-number">5 / 13</div>
+        </div>
+
+        <!-- SLIDE 6: BÉNÉFICES -->
+        <div id="slide6" class="slide">
+            <div class="w-full max-w-5xl">
+                <h2>Analyse des Bénéfices</h2>
+                <div class="two-col mt-6">
+                    <div>
+                        <h3 class="mt-0">Pour l'ODD 12</h3>
+                        <ul>
+                            <li><span class="highlight">Réduction directe</span> du gaspillage au niveau du consommateur.</li>
+                            <li>Fournit une solution active (recette) plutôt qu'une alerte passive.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="mt-0">Pour l'Utilisateur</h3>
+                        <ul>
+                            <li><span class="highlight">Économies financières</span> directes (en jetant moins).</li>
+                            <li><span class="highlight">Réduction de la charge mentale</span> (aide à la planification des repas).</li>
+                            <li>Expérience rapide et non contraignante grâce à l'IA.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">Projet ODD</div>
+            <div class="slide-number">6 / 13</div>
+        </div>
+
+        <!-- SLIDE 7: CONTRAINTES -->
+        <div id="slide7" class="slide">
+            <div class="w-full max-w-5xl">
+                <h2>Contraintes et Exigences</h2>
+                <div class="two-col mt-6">
+                    <div>
+                        <h3>Contraintes Techniques</h3>
+                        <ul>
+                            <li>Doit être une <span class="highlight">Single Page Application (SPA)</span>.</li>
+                            <li>Doit utiliser une base de données <span class="highlight">temps réel</span> (Firestore).</li>
+                            <li>Doit s'intégrer à une API d'IA (Gemini).</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Exigences Légales & Éthiques</h3>
+                        <ul>
+                            <li><span class="highlight">Anonymat :</span> L'authentification anonyme de Firebase garantit la confidentialité.</li>
+                            <li><span class="highlight">RGPD :</span> Aucune donnée personnelle n'est collectée.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">Projet ODD</div>
+            <div class="slide-number">7 / 13</div>
+        </div>
+
+        <!-- SLIDE 8: PLANIFICATION -->
+        <div id="slide8" class="slide">
+            <div class="w-full max-w-5xl">
+                <h2>Planification et Échéancier (MVP)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Étape</th>
+                            <th>Description</th>
+                            <th>Temps Estimé</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Phase 1: Configuration</td>
+                            <td>Mise en place du projet Firebase (Auth, Firestore)</td>
+                            <td>30 Minutes</td>
+                        </tr>
+                        <tr>
+                            <td>Phase 2: Noyau & UI</td>
+                            <td>Ajout, suppression, affichage (CRUD)</td>
+                            <td>1 Heure 30</td>
+                        </tr>
+                        <tr>
+                            <td>Phase 3: IA</td>
+                            <td>Intégration API Gemini (Recettes + Autocomplétion)</td>
+                            <td>1 Heure 30</td>
+                        </tr>
+                        <tr>
+                            <td>Phase 4: Test & Docs</td>
+                            <td>Tests finaux et Cahier des Charges</td>
+                            <td>30 Minutes</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="mt-4 text-2xl text-center"><span class="highlight">Total estimé pour le MVP : 4 Heures</span></p>
+            </div>
+            <div class="slide-footer">Projet ODD</div>
+            <div class="slide-number">8 / 13</div>
+        </div>
+
+        <!-- SLIDE 9: BUDGET -->
+        <div id="slide9" class="slide">
+            <div class="w-full max-w-5xl">
+                <h2>Estimation des Coûts (MVP)</h2>
+                <p>L'utilisation de services gérés rend les coûts de démarrage presque nuls.</p>
+                 <table>
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Coût (Niveau Gratuit)</th>
+                            <th>Limites (Généreuses)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Firebase Authentication</td>
+                            <td><span class="highlight">0 €</span></td>
+                            <td>10,000 utilisateurs / mois</td>
+                        </tr>
+                        <tr>
+                            <td>Firestore Database</td>
+                            <td><span class="highlight">0 €</span></td>
+                            <td>50,000 lectures / jour</td>
+                        </tr>
+                        <tr>
+                            <td>Google Gemini API</td>
+                            <td><span class="highlight">0 €</span></td>
+                            <td>Quota "free" suffisant pour des milliers d'appels</td>
+                        </tr>
+                        <tr>
+                            <td>Hébergement</td>
+                            <td><span class="highlight">0 €</span></td>
+                            <td>Projets personnels/Hobby</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="mt-4 text-2xl text-center"><span class="highlight">Coût total pour le lancement : 0 €</span></p>
+            </div>
+            <div class="slide-footer">Projet ODD</div>
+            <div class="slide-number">9 / 13</div>
+        </div>
+
+        <!-- SLIDE 10: RISQUES -->
+        <div id="slide10" class="slide">
+            <div class="w-full max-w-5xl">
+                <h2>Gestion des Risques</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Risque</th>
+                            <th>Description</th>
+                            <th>Stratégie de Mitigation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>R1: Faible Adoption</td>
+                            <td>L'utilisateur trouve l'app trop contraignante.</td>
+                            <td><span class="highlight">Mitigé par l'IA :</span> L'autocomplétion rend la saisie rapide.</td>
+                        </tr>
+                        <tr>
+                            <td>R2: Oubli de Saisie</td>
+                            <td>L'utilisateur oublie de scanner ses courses.</td>
+                            <td>Fonctionnalité future : "Smart-Add" (saisie par phrase).</td>
+                        </tr>
+                        <tr>
+                            <td>R3: Sécurité</td>
+                            <td>Accès aux données d'un autre utilisateur.</td>
+                            <td><span class="highlight">Mitigé :</span> Règles de sécurité Firestore.</td>
+                        </tr>
+                        <tr>
+                            <td>R4: Dépendance API</td>
+                            <td>L'API Gemini tombe en panne.</td>
+                            <td><span class="highlight">Mitigé :</span> Gestion des erreurs (l'app continue de fonctionner sans l'IA).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="slide-footer">Projet ODD</div>
+            <div class="slide-number">10 / 13</div>
+        </div>
+
+        <!-- SLIDE 11: CONSIDÉRATIONS ÉTHIQUES -->
+        <div id="slide11" class="slide">
+            <div class="w-full max-w-5xl">
+                <h2>Considérations Éthiques et Durabilité</h2>
+                <div class="two-col mt-6">
+                    <div>
+                        <h3>Impact Éthique</h3>
+                        <ul>
+                            <li><span class="highlight">Positif :</span> Aide les ménages à réduire les dépenses.</li>
+                            <li><span class="highlight">Anonymat :</span> Pas de collecte d'emails.</li>
+                            <li><span class="highlight">IA Responsable :</span> Conseils à faible enjeu (recettes).</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Durabilité</h3>
+                        <ul>
+                            <li><span class="highlight">Économique :</span> Coût marginal quasi nul (serverless).</li>
+                            <li><span class="highlight">Technologique :</span> Base React/Firebase moderne et maintenable.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">Projet ODD</div>
+            <div class="slide-number">11 / 13</div>
+        </div>
+        
+        <!-- SLIDE 12: CONCLUSION -->
+        <div id="slide12" class="slide">
+            <div class="w-full max-w-5xl text-center">
+                <h1 class="text-5xl">Conclusion</h1>
+                <p class="mt-8 text-2xl">En utilisant des technologies modernes comme <span class="highlight">Firebase</span> et l'IA <span class="highlight">Gemini</span>, il est possible de créer des outils à fort impact avec un budget de 0€.</p>
+                <p class="mt-4 text-2xl">Eco-Pantry Tracker est un <span class="highlight">assistant actif</span> qui aide les ménages à atteindre l'Objectif de Développement Durable 12.</p>
+            </div>
+            <div class="slide-footer">Projet ODD</div>
+            <div class="slide-number">12 / 13</div>
+        </div>
+
+        <!-- SLIDE 13: QUESTIONS -->
+        <div id="slide13" class="slide">
+            <div class="w-full max-w-5xl text-center">
+                <h1 class="text-6xl">Merci.</h1>
+                <p class="mt-8 text-3xl text-gray-600">Avez-vous des questions ?</p>
+            </div>
+            <div class="slide-footer">Projet ODD</div>
+            <div class="slide-number">13 / 13</div>
+        </div>
+
+    </div>
+
+    <!-- Navigation Buttons -->
+    <button id="prev" class="nav-button">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <button id="next" class="nav-button">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+
+    <script>
+        const wrapper = document.getElementById('presentation-wrapper');
+        const prevButton = document.getElementById('prev');
+        const nextButton = document.getElementById('next');
+        const totalSlides = 13;
+        let currentSlideIndex = 0;
+
+        function updateSlide() {
+            // Calcule la distance à déplacer (e.g., 0vw, -100vw, -200vw, etc.)
+            const translateXValue = -currentSlideIndex * 100; 
+            wrapper.style.transform = `translateX(${translateXValue}vw)`;
+
+            // Masquer les boutons aux extrémités
+            prevButton.style.display = currentSlideIndex === 0 ? 'none' : 'block';
+            nextButton.style.display = currentSlideIndex === totalSlides - 1 ? 'none' : 'block';
+        }
+
+        function navigate(direction) {
+            const newIndex = currentSlideIndex + direction;
+            if (newIndex >= 0 && newIndex < totalSlides) {
+                currentSlideIndex = newIndex;
+                updateSlide();
+            }
+        }
+
+        // Événements des boutons
+        nextButton.addEventListener('click', () => navigate(1));
+        prevButton.addEventListener('click', () => navigate(-1));
+
+        // Navigation au clavier (Flèches et Espace)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault(); // Empêche le défilement de la page avec Espace
+                navigate(1);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                navigate(-1);
+            }
+        });
+
+        // Initialisation: S'assurer que la fonction est appelée au chargement
+        document.addEventListener('DOMContentLoaded', updateSlide);
+        window.addEventListener('resize', updateSlide); // S'assurer que le positionnement reste correct au redimensionnement
+    </script>
+
+</body>
+</html>
